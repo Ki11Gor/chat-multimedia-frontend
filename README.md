@@ -1,2 +1,114 @@
-# chat-multimedia-frontend
-Frontend part of multimedia chat application developed using React, Vite, Axios and Socket.IO Client.
+# 💬 Chat Multimedia Frontend
+
+![React](https://img.shields.io/badge/React-Frontend-blue)
+![Vite](https://img.shields.io/badge/Vite-Build-yellow)
+![Axios](https://img.shields.io/badge/Axios-HTTP-green)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-black)
+
+Клієнтська частина вебзастосунку для обміну повідомленнями та мультимедійними файлами.
+
+---
+
+# 📖 Опис проєкту
+
+Даний проєкт реалізує frontend-частину чат-системи, яка забезпечує взаємодію користувача із сервером через REST API та WebSocket-з’єднання.
+
+Система підтримує:
+
+- реєстрацію користувачів;
+- авторизацію користувачів;
+- перегляд історії повідомлень;
+- надсилання повідомлень;
+- завантаження мультимедійних файлів;
+- обмін повідомленнями у режимі реального часу.
+
+---
+
+# ✨ Основні можливості
+
+## 👤 Для користувача
+
+- Реєстрація облікового запису.
+- Авторизація через JWT.
+- Надсилання повідомлень.
+- Отримання історії повідомлень.
+- Завантаження файлів.
+- Робота в режимі реального часу.
+
+## ⚙️ Для клієнтської частини
+
+- React Components.
+- React Router.
+- Axios HTTP Requests.
+- Socket.IO Client.
+- Local Storage для JWT.
+
+---
+
+# 🏗️ Використані технології
+
+- React
+- Vite
+- Axios
+- Socket.IO Client
+- React Router DOM
+- CSS
+
+---
+
+# 📁 Структура проєкту
+
+src/
+├── pages/
+├── services/
+├── App.jsx
+├── main.jsx
+└── styles.css
+
+---
+
+# 🚀 Запуск проєкту
+
+## Встановлення залежностей
+
+```bash
+npm install
+```
+
+## Запуск клієнта
+
+```bash
+npm run dev
+```
+
+Після запуску застосунок буде доступний за адресою:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# 🔗 Взаємодія із сервером
+
+Frontend використовує REST API та Socket.IO сервер для:
+
+- авторизації користувачів;
+- отримання повідомлень;
+- надсилання повідомлень;
+- завантаження файлів.
+
+---
+
+# 🧪 Тестування
+
+Було протестовано:
+
+- реєстрацію користувачів;
+- авторизацію;
+- надсилання повідомлень;
+- отримання повідомлень;
+- завантаження файлів;
+- взаємодію через Socket.IO.
+
+---
