@@ -8,6 +8,7 @@ function Chat() {
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [status, setStatus] = useState("");
 
   const loadMessages = async () => {
@@ -122,10 +123,25 @@ function Chat() {
         <form onSubmit={uploadFile}>
           <input
             type="file"
-            onChange={(event) => setFile(event.target.files[0])}
+              onChange={(event) => {
+              const selectedFile = event.target.files[0];
+
+              setFile(selectedFile);
+
+              if (selectedFile && selectedFile.type.startsWith("image/")) {
+               setPreview(URL.createObjectURL(selectedFile));
+               } else {
+                setPreview(null);
+              }
+              }}
           />
 
           <button type="submit">Завантажити</button>
+            {preview && (
+            <div className="image-preview">
+            <img src={preview} alt="Попередній перегляд" />
+            </div>
+          )}
         </form>
 
         {status && <p className="message">{status}</p>}

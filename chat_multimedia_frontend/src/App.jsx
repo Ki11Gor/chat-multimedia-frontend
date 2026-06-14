@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Routes, Route, Navigate, Link, useNavigate } from "react-router-dom";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
@@ -6,6 +7,7 @@ import Chat from "./pages/Chat.jsx";
 function App() {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const [darkMode, setDarkMode] = useState(false);
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -13,7 +15,7 @@ function App() {
   };
 
   return (
-    <div className="app">
+    <div className={darkMode ? "app dark" : "app"}>
       <header className="navbar">
         <div>
           <h1>Chat Multimedia</h1>
@@ -21,11 +23,23 @@ function App() {
         </div>
 
         <nav>
-          {!token && <Link to="/login">Вхід</Link>}
-          {!token && <Link to="/register">Реєстрація</Link>}
-          {token && <Link to="/chat">Чат</Link>}
-          {token && <button className="small-button" onClick={logout}>Вийти</button>}
-        </nav>
+            {!token && <Link to="/login">Вхід</Link>}
+            {!token && <Link to="/register">Реєстрація</Link>}
+            {token && <Link to="/chat">Чат</Link>}
+
+          <button
+            className="theme-button"
+            onClick={() => setDarkMode(!darkMode)}
+          >
+            {darkMode ? "☀️ Світла" : "🌙 Темна"}
+          </button>
+
+          {token && (
+            <button className="small-button" onClick={logout}>
+             Вийти
+            </button>
+          )}
+          </nav>
       </header>
 
       <main className="container">

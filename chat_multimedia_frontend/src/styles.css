@@ -112,6 +112,11 @@ button:hover {
   background: #ef4444;
 }
 
+.theme-button {
+  padding: 9px 12px;
+  background: #475569;
+}
+
 .secondary-button {
   background: #0f172a;
 }
@@ -209,4 +214,70 @@ button:hover {
   .message-form {
     grid-template-columns: 1fr;
   }
+}
+
+
+.dark {
+  background: #111827;
+  color: white;
+}
+
+.dark .container {
+  background: #111827;
+}
+
+.dark .card {
+  background: #1f2937;
+  color: white;
+}
+
+.dark .messages {
+  background: #111827;
+  border-color: #374151;
+}
+
+.dark .message-bubble {
+  background: #374151;
+  border-color: #4b5563;
+  color: white;
+}
+
+.dark .message-meta {
+  color: #60a5fa;
+}
+
+.dark input {
+  background: #374151;
+  color: white;
+  border: 1px solid #4b5563;
+}
+
+.dark input::placeholder {
+  color: #cbd5e1;
+}
+
+.dark .info-box {
+  background: #111827;
+  border-color: #374151;
+}
+
+.dark .info-box p {
+  color: #e2e8f0;
+}
+
+.dark .muted {
+  color: #cbd5e1;
+}
+
+.image-preview {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.image-preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
 }
