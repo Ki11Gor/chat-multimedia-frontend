@@ -31,24 +31,24 @@ function Chat() {
     };
   }, []);
 
-  const sendMessage = async (event) => {
-    event.preventDefault();
+ const sendMessage = async (event) => {
+  event.preventDefault();
 
-    if (!text.trim()) {
-      return;
-    }
+  if (!text.trim()) {
+    return;
+  }
 
-    try {
-      const response = await api.post("/api/messages", { text });
+  try {
+    const response = await api.post("/api/messages", { text });
 
-      socket.emit("sendMessage", response.data);
-      setMessages((prevMessages) => [...prevMessages, response.data]);
-      setText("");
-      setStatus("Повідомлення надіслано.");
-    } catch (error) {
-      setStatus(error.response?.data?.message || "Не вдалося надіслати повідомлення.");
-    }
-  };
+    setMessages((prevMessages) => [...prevMessages, response.data]);
+
+    setText("");
+    setStatus("Повідомлення надіслано.");
+  } catch (error) {
+    setStatus(error.response?.data?.message || "Не вдалося надіслати повідомлення.");
+  }
+};
 
   const uploadFile = async (event) => {
     event.preventDefault();
